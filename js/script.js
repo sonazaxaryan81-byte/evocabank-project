@@ -17,12 +17,12 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Close menu after clicking a navigation link
-    nav.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
+    // Close menu with Escape key
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
         nav.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
-      });
+      }
     });
   }
 
