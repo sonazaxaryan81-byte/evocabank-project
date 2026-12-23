@@ -35,15 +35,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buttons.forEach(button => {
       button.addEventListener("click", () => {
-        const selected = button.dataset.filter;
-        buttons.forEach(item => item.classList.toggle("selected", item === button));
-        let visible = 0;
+       const selected = button.dataset.filter;
 
-        cards.forEach(card => {
-          const categories = (card.dataset.category || "").split(/\s+/);
-          const show = selected === "all" || categories.includes(selected);
-          card.hidden = !show;
-          if (show) visible++;
+buttons.forEach(item => {
+  item.classList.toggle("selected", item === button);
+});
+
+let visible = 0;
+
+cards.forEach(card => {
+  const categories = (card.dataset.category || "").split(/\s+/);
+  const show = selected === "all" || categories.includes(selected);
+
+  card.hidden = !show;
+
+  if (show) visible++;
+});
+
+if (emptyState) {
+  emptyState.hidden = visible !== 0;
+}
+
+// Scroll to the product list on mobile
+if (window.innerWidth <= 768) {
+  const productList = document.querySelector(".product-list");
+
+  if (productList) {
+    productList.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
         });
 
         if (emptyState) emptyState.hidden = visible !== 0;
