@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       menuButton.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Close menu with Escape key
+    
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
         nav.classList.remove("open");
@@ -48,6 +48,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (emptyState) emptyState.hidden = visible !== 0;
       });
+    });
+        // Close menu with Escape key
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");  
+      }
+    // Close menu when clicking outside
+    document.addEventListener("click", event => {
+      const clickedInsideMenu = nav.contains(event.target);
+      const clickedMenuButton = menuButton.contains(event.target);
+
+      if (!clickedInsideMenu && !clickedMenuButton) {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
     });
   });
 
